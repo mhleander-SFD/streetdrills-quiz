@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>StreetDrills quiz</title>
+<meta name="claude:search" content="Self-check map quiz for a fire department. People pick a station's first-due area and topics, then find or name highways, roads and neighborhoods on an unlabeled map and see what they missed. Pale map, green street-sign prompts, red buttons. Also: street test, territory quiz, map drill.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="quiz.css">
+</head><body>
+<header id="top"><b>StreetDrills quiz</b></header>
+<main id="main">
+<section id="side" class="side"><p>Loading the map…</p></section>
+<section class="map" aria-label="Map"><canvas id="cv" role="img" aria-label="Map of the district and its first-due areas, without street names"></canvas>
+<div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zh" aria-label="Back to the selected area"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10l8-7 8 7M5 8v9h10V8"/></svg></button></div>
+<div class="credit">Background: © OpenStreetMap contributors, Overture Maps</div></section>
+</main>
+<section id="check" hidden></section>
+<footer id="foot" hidden>Sample data. First-due lines are traced from a screenshot, and roads and neighborhoods are public map data. <a href="#check">Layer check</a></footer>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="quiz.js"></script>
+</body></html>
