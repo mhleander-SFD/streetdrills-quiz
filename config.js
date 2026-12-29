@@ -21,12 +21,12 @@ window.STREETDRILLS = {
   // it out. Fill it in only if #check shows it picked the wrong one.
   areas:    { layer: "GPZs",             name: "" },   // must contain the station number, such as SFD-74
   boundary: { layer: "Spring_Fire_ESD_7" },
-  stations: { layer: "SFDStations",      name: "" },
+  stations: { layer: "SFDStations",      name: "Name_of_Facility" },
 
   // 3. QUIZ TOPICS
   // on: false hides a topic. To add one, copy a line and change it.
   topics: [
-    { label: "Highways",      one: "highway",          layer: "Highways",      name: "", on: true },
+    { label: "Highways",      one: "highway",          layer: "Highways",      name: "Comment", on: true },
     { label: "Main roads",    one: "main road",        layer: "Main Roads",    name: "", on: true },
     { label: "Major streets", one: "major street",     layer: "Major_Streets", name: "", on: true },
     { label: "Neighborhoods", one: "neighborhood",     layer: "Neighborhoods", name: "", on: true, color: "#7a3fa0" },
@@ -37,6 +37,11 @@ window.STREETDRILLS = {
   // 4. NAMES
   // Treat two names as one:   "E Louetta Rd": "Louetta Rd",
   sameAs: {
+    "Boudreaux Road": "Boudreaux Rd",
+    "Spring Stuebner Rd E": "Spring Stuebner Rd",
+    "Northgate Crossing Blvd.": "Northgate Crossing Blvd",
+    "Springwoods Village Pkwy.": "Springwoods Village Pkwy",
+    "Telge rd": "Telge Rd"
   },
   // Never ask about these:   "Unnamed Rd",
   skip: [
