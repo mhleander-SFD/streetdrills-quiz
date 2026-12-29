@@ -76,17 +76,21 @@ window.SD = (() => {
         feats.push(...(j.features || []));
         if (!j.exceededTransferLimit || !j.features?.length) break;
       }
-      const type = { esriGeometryPolyline: 'line', esriGeometryPolygon: 'area', esriGeometryPoint: 'point' }[meta.geometryType];
+      const type = { esriGeometryPolyline: 'line', esriGeometryPolygon: 'area', esriGeometryPoint: 'point', esriGeometryMultipoint: 'point' }[meta.geometryType];
       if (!type) throw new Problem('This kind of layer (' + meta.geometryType + ') is not supported.');
       const out = [];
       for (const f of feats) {
         const g = f.geometry; if (!g) continue;
+        const n = String(decodeName(f.attributes[name]) ?? '').replace(/\s+/g, ' ').trim();
+        // A multipoint record can hold several places, so each point counts on its own.
+        if (g.points) { for (const p of g.points) out.push({ n, L: [[project(p)]] }); continue; }
         const lines = type === 'point' ? (Number.isFinite(g.x) ? [[[g.x, g.y]]] : []) : (g.paths || g.rings || []);
-        if (lines.length) out.push({ n: String(decodeName(f.attributes[name]) ?? '').replace(/\s+/g, ' ').trim(), L: lines.map(l => l.map(project)) });
+        if (lines.length) out.push({ n, L: lines.map(l => l.map(project)) });
       }
-      row.count = out.length; row.blank = name ? out.filter(f => !f.n).length : 0;
+      row.count = out.length; row.blank = want.label ? out.filter(f => !f.n).length : 0;
       row.names = [...new Set(out.map(f => f.n).filter(Boolean))];
       if (!out.length) throw new Problem('The layer loaded but has nothing in or near the district.');
+      if (want.label && !row.names.length) throw new Problem('None of its ' + out.length + ' features has a name in the field "' + name + '", so there is nothing to ask. Add a text field called Name to the layer and fill it in.');
       row.state = 'good';
       return { type, feats: out };
     } catch (e) { row.why = e instanceof Problem ? e.message : 'Unexpected problem: ' + e.message; if (!(e instanceof Problem)) console.error(e); return null; }
