@@ -10,7 +10,7 @@ window.STREETDRILLS = {
   // Paste the item ID of the StreetDrills web map between the quotes. It is the
   // long code after "id=" in the address of the map's item page.
   // Left empty, the quiz runs on built-in sample data.
-  webMap: "",
+  webMap: "f4a39a5f7c2c44c9957c4aee7287038d",
   portal: "https://www.arcgis.com",
 
   // 2. LAYERS THE QUIZ NEEDS TO DRAW THE DISTRICT
