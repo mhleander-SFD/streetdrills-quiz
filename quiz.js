@@ -63,15 +63,15 @@ function paint() {
   if (q && q.o.type === 'line') for (const t of D.topics) if (t.type === 'line') for (const o of t.items) { line(o.P, '#5f646b', 3 * z); line(o.P, '#fff', 1.4 * z); }
   if (q && q.o.type === 'area') for (const o of q.o.topic.items) { const c = q.o.topic.color || '#7a3fa0'; cx.fillStyle = c + '26'; cx.fill(o.P); line(o.P, c, 1.2); }
   const g = zone(); if (g) { cx.fillStyle = '#ffffff80'; cx.fill(g.out, 'evenodd'); }
-  for (const a of D.gpz) line(a.P, '#16181b', 2);
-  line(D.esd, '#c8102e', g ? 2.5 : 3.5); if (g) line(g.P, '#16181b', 4);
+  for (const a of D.gpz) line(a.P, '#0d2345', 2);
+  line(D.esd, '#bc1f41', g ? 2.5 : 3.5); if (g) line(g.P, '#0d2345', 4);
   screen(); if (q && q.o.type === 'point') for (const o of q.o.topic.items) dot(o, 8, q.o.topic.color || '#7a3fa0');
   world(); for (const [o, c] of marks) {
     if (o.type === 'area') { cx.globalAlpha = .4; cx.fillStyle = c; cx.fill(o.P); cx.globalAlpha = 1; line(o.P, c, 3); }
     else if (o.type === 'line') { line(o.P, '#fff', 12); line(o.P, c, 7); }
   }
   screen(); for (const [o, c] of marks) if (o.type === 'point') dot(o, 12, c);
-  for (const a of D.gpz) if (a.s) { const x = sx(a.s[0]), y = sy(a.s[1]); cx.fillStyle = '#c8102e'; cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(x - 17, y - 12, 34, 24, 5); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.font = '800 16px Overpass,Arial'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(a.id, x, y + 1); }
+  for (const a of D.gpz) if (a.s) { const x = sx(a.s[0]), y = sy(a.s[1]); cx.fillStyle = '#bc1f41'; cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.roundRect(x - 17, y - 12, 34, 24, 5); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.font = '800 16px Overpass,Arial'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(a.id, x, y + 1); }
   for (const [o, c, t] of marks) { const [x, y] = o.type === 'line' ? middle(o) : [o.x, o.y]; tag(t, sx(x), sy(y) - (o.type === 'point' ? 28 : 0), c); }
 }
 const reframe = () => { const q = Z?.phase === 'ask' && Z.qs[Z.i]; if (q && (q.t === 'name' || Z.ans)) show(q.o); else home(); };
